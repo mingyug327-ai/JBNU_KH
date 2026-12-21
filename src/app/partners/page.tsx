@@ -1,11 +1,11 @@
-import type { Metadata } from "next";
-import { ComingSoon } from "@/components/ComingSoon";
-import { SERVICES } from "@/lib/menu";
-
-const menu = SERVICES.find((m) => m.href === "/partners")!;
-
-export const metadata: Metadata = { title: menu.label };
+import { Suspense } from "react";
+import { Loading } from "@/components/PageHeader";
+import { PartnersPage } from "./View";
 
 export default function Page() {
-  return <ComingSoon title={menu.label} desc={menu.desc} />;
+  return (
+    <Suspense fallback={<Loading />}>
+      <PartnersPage />
+    </Suspense>
+  );
 }

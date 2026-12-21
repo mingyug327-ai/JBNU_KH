@@ -1,11 +1,13 @@
-import type { Metadata } from "next";
-import { ComingSoon } from "@/components/ComingSoon";
-import { SERVICES } from "@/lib/menu";
+import { Suspense } from "react";
+import { Loading } from "@/components/PageHeader";
+import { LedgerView } from "./LedgerView";
 
-const menu = SERVICES.find((m) => m.href === "/ledger")!;
+export const metadata = { title: "회계내역" };
 
-export const metadata: Metadata = { title: menu.label };
-
-export default function Page() {
-  return <ComingSoon title={menu.label} desc={menu.desc} />;
+export default function LedgerPage() {
+  return (
+    <Suspense fallback={<Loading />}>
+      <LedgerView />
+    </Suspense>
+  );
 }

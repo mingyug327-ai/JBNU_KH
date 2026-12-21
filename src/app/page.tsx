@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import { HomeNotices } from "@/components/HomeNotices";
 import { SERVICES } from "@/lib/menu";
 
 export default function Home() {
@@ -30,6 +31,8 @@ export default function Home() {
         </div>
       </section>
 
+      <HomeNotices />
+
       <section className="mx-auto max-w-5xl px-4 py-10">
         <h2 className="text-lg font-bold">학생회 서비스</h2>
         <ul className="mt-4 grid grid-cols-2 gap-3 md:grid-cols-4">
@@ -39,7 +42,10 @@ export default function Home() {
                 href={m.href}
                 className="flex h-full flex-col justify-between rounded-lg border border-neutral-200 p-4 transition hover:border-black"
               >
-                <span className="text-[15px] font-bold">{m.label}</span>
+                <span className="text-[15px] font-bold">
+                  {m.label}
+                  {!m.ready && <span className="ml-1.5 align-middle text-[10px] font-normal text-neutral-400">준비 중</span>}
+                </span>
                 <span className="mt-2 text-xs leading-relaxed text-neutral-500">{m.desc}</span>
               </Link>
             </li>

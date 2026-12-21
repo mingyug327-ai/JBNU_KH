@@ -37,7 +37,25 @@ service cloud.firestore {
       allow write: if false;
     }
 
-    // 다른 컬렉션(공지, 대여 등)은 기능을 만들 때 규칙을 추가한다.
+    // 공지·제휴·회계는 누구나 읽고, 쓰기는 서버 API(권한 확인 + 작업기록)로만 한다.
+    match /notices/{id} {
+      allow read: if true;
+      allow write: if false;
+    }
+    match /partners/{id} {
+      allow read: if true;
+      allow write: if false;
+    }
+    match /ledger/{id} {
+      allow read: if true;
+      allow write: if false;
+      match /history/{rev} {
+        allow read: if true;
+        allow write: if false;
+      }
+    }
+
+    // 다른 컬렉션(대여, 예약 등)은 기능을 만들 때 규칙을 추가한다.
     match /{document=**} {
       allow read, write: if false;
     }

@@ -91,3 +91,17 @@ export function Header() {
     </header>
   );
 }
+
+/** 주소 정보를 읽기 전 미리 그려 두는 머리글 */
+export function HeaderFallback() {
+  return (
+    <header className="sticky top-0 z-30 border-b border-neutral-200 bg-white/95">
+      <div className="mx-auto flex h-14 max-w-5xl items-center px-4">
+        <Link href="/" className="flex items-center gap-2" aria-label="경상대학 학생회 홈">
+          <Image src="/brand/mark-black.png" alt="" width={26} height={30} priority />
+          <span className="text-[15px] font-bold tracking-tight">전북대 경상대학 학생회</span>
+        </Link>
+      </div>
+    </header>
+  );
+}

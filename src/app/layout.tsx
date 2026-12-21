@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
-import { Header } from "@/components/Header";
+import { Suspense } from "react";
+import { Header, HeaderFallback } from "@/components/Header";
 import { OnboardingGate } from "@/components/OnboardingGate";
 import { AuthProvider } from "@/lib/auth/AuthProvider";
 import "./globals.css";
@@ -21,8 +22,12 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
     <html lang="ko">
       <body className="flex min-h-dvh flex-col antialiased">
         <AuthProvider>
-          <OnboardingGate />
-          <Header />
+          <Suspense>
+            <OnboardingGate />
+          </Suspense>
+          <Suspense fallback={<HeaderFallback />}>
+            <Header />
+          </Suspense>
           <main className="mx-auto w-full max-w-5xl flex-1 px-4">{children}</main>
           <footer className="mt-16 border-t border-neutral-200 py-8 text-xs leading-relaxed text-neutral-500">
             <div className="mx-auto max-w-5xl px-4">
