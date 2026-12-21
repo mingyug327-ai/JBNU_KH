@@ -2,6 +2,7 @@
 
 import { limit, orderBy } from "firebase/firestore";
 import Link from "next/link";
+import { SectionTitle } from "@/components/SectionTitle";
 import { formatDate, type Notice } from "@/lib/content";
 import { useCollection } from "@/lib/hooks/firestore";
 
@@ -13,7 +14,7 @@ export function HomeNotices() {
   return (
     <section className="mx-auto max-w-5xl px-4 pt-10">
       <div className="flex items-end justify-between">
-        <h2 className="text-lg font-bold">공지</h2>
+        <SectionTitle>공지</SectionTitle>
         <Link href="/notices" className="text-sm text-neutral-500">
           전체 보기
         </Link>

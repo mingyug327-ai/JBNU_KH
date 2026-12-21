@@ -1,40 +1,61 @@
 import Image from "next/image";
 import Link from "next/link";
 import { HomeNotices } from "@/components/HomeNotices";
+import { SectionTitle } from "@/components/SectionTitle";
 import { SERVICES } from "@/lib/menu";
 
 export default function Home() {
   return (
-    <div className="-mx-4">
-      <section className="paper border-b border-neutral-200 px-4 pb-12 pt-10 md:pb-16 md:pt-14">
-        <div className="mx-auto flex max-w-5xl flex-col items-center gap-6 md:flex-row md:justify-between">
-          <div className="order-2 text-center md:order-1 md:text-left">
-            <p className="text-sm font-semibold tracking-widest text-neutral-500">전북대학교 경상대학 제59대 학생회</p>
-            <h1 className="mt-2 text-3xl font-extrabold leading-tight md:text-4xl">
-              경대인의 색을
-              <br />
-              백으로
-            </h1>
-            <p className="mt-4 text-[15px] text-neutral-600">
-              물품 대여부터 시설예약, 회계 공개까지
-              <br className="md:hidden" /> 학생회 서비스를 한곳에서.
-            </p>
-          </div>
+    <div className="relative left-1/2 w-screen -translate-x-1/2">
+      <section className="paper relative overflow-hidden border-b border-neutral-200 px-4 pb-14 pt-8 md:pb-20 md:pt-12">
+        {/* 처마: 오른쪽 위 */}
+        <Image
+          src="/brand/eave.png"
+          alt=""
+          width={532}
+          height={701}
+          priority
+          className="pointer-events-none absolute -right-6 top-0 h-auto w-44 select-none md:right-0 md:w-80"
+        />
+        {/* 매화: 왼쪽 아래 */}
+        <Image
+          src="/brand/blossom.png"
+          alt=""
+          width={407}
+          height={664}
+          className="pointer-events-none absolute -left-4 bottom-0 h-auto w-32 select-none md:left-0 md:w-56"
+        />
+
+        <div className="relative mx-auto flex max-w-5xl flex-col items-center text-center">
           <Image
             src="/brand/slogan-black.png"
             alt="백 — 경대인의 색을 백으로"
             width={880}
             height={788}
             priority
-            className="order-1 h-auto w-56 md:order-2 md:w-80"
+            className="-ml-10 h-auto w-60 md:w-80"
           />
+          <p className="mt-6 text-sm font-medium tracking-wide text-neutral-500 md:text-base">
+            전북대학교 제59대 백 경상대학 학생회
+          </p>
+          <h1 className="mt-3 text-3xl font-extrabold leading-tight md:text-5xl">
+            경대인의 색을
+            <br />
+            백으로
+          </h1>
+          <p className="mt-5 text-[15px] leading-relaxed text-neutral-600 md:text-base">
+            물품 대여부터 시설예약, 회계 공개까지
+            <br />
+            학생회 서비스를 한곳에서.
+          </p>
+          <span className="mt-8 h-px w-24 bg-neutral-300" />
         </div>
       </section>
 
       <HomeNotices />
 
       <section className="mx-auto max-w-5xl px-4 py-10">
-        <h2 className="text-lg font-bold">학생회 서비스</h2>
+        <SectionTitle>학생회 서비스</SectionTitle>
         <ul className="mt-4 grid grid-cols-2 gap-3 md:grid-cols-4">
           {SERVICES.map((m) => (
             <li key={m.href}>
