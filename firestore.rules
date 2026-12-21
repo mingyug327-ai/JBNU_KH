@@ -1,0 +1,45 @@
+rules_version = '2';
+
+// 경상대학 학생회 사이트 Firestore 보안 규칙
+// - 회원 문서(users), 명단(roster), 작업기록(auditLog)은 서버(관리자 SDK)만 쓴다.
+// - 클라이언트는 읽기만, 그것도 본인 또는 권한 있는 사람만.
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function signedIn() {
+      return request.auth != null;
+    }
+    function me() {
+      return get(/databases/$(database)/documents/users/$(request.auth.uid)).data;
+    }
+    function hasProfile() {
+      return signedIn() && exists(/databases/$(database)/documents/users/$(request.auth.uid));
+    }
+    function isAdmin() {
+      return hasProfile() && me().role == 'admin';
+    }
+    function hasPerm(p) {
+      return hasProfile() && (me().role == 'admin' || me().permissions.get(p, false) == true);
+    }
+
+    match /users/{uid} {
+      allow read: if signedIn() && (request.auth.uid == uid || hasPerm('welfare'));
+      allow write: if false;
+    }
+
+    match /roster/{studentId} {
+      allow read: if isAdmin();
+      allow write: if false;
+    }
+
+    match /auditLog/{id} {
+      allow read: if isAdmin();
+      allow write: if false;
+    }
+
+    // 다른 컬렉션(공지, 대여 등)은 기능을 만들 때 규칙을 추가한다.
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}
