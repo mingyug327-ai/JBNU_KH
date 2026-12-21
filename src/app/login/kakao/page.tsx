@@ -10,7 +10,7 @@ import { safeNext } from "@/lib/safeNext";
 export default function KakaoComplete() {
   const router = useRouter();
   const done = useRef(false);
-  const [error, setError] = useState(false);
+  const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
     if (done.current) return;
@@ -25,12 +25,15 @@ export default function KakaoComplete() {
     }
     signInWithCustomToken(clientAuth(), token)
       .then(() => router.replace(`/login?next=${encodeURIComponent(next)}`))
-      .catch(() => setError(true));
+      .catch((e: { code?: string }) => {
+        console.error(e);
+        setError(e?.code ?? "unknown");
+      });
   }, [router]);
 
   return (
     <p className="py-24 text-center text-sm text-neutral-500">
-      {error ? "카카오 로그인에 실패했어요. 다시 시도해 주세요." : "카카오 로그인 중…"}
+      {error ? `카카오 로그인에 실패했어요. 다시 시도해 주세요. (${error})` : "카카오 로그인 중…"}
     </p>
   );
 }
