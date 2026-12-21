@@ -1,13 +1,11 @@
 import { FieldValue } from "firebase-admin/firestore";
 import { adminDb } from "@/lib/firebase/admin";
-import { CONTENT_COLLECTIONS } from "@/lib/content";
-import { asCollection, validate } from "@/lib/server/content";
+import { asCollection, requireContentPerm, validate } from "@/lib/server/content";
 import {
   errorResponse,
   getCaller,
   HttpError,
   requireAdmin,
-  requirePermission,
   writeAudit,
 } from "@/lib/server/session";
 
@@ -19,7 +17,7 @@ export async function PATCH(req: Request, ctx: Ctx) {
     const { collection, id } = await ctx.params;
     const col = asCollection(collection);
     const caller = await getCaller(req);
-    requirePermission(caller, CONTENT_COLLECTIONS[col].perm);
+    requireContentPerm(caller, col);
 
     const body = await req.json().catch(() => ({}));
     const data = validate(col, body);
@@ -62,7 +60,7 @@ export async function DELETE(req: Request, ctx: Ctx) {
     const col = asCollection(collection);
     const caller = await getCaller(req);
     if (col === "ledger") requireAdmin(caller);
-    else requirePermission(caller, CONTENT_COLLECTIONS[col].perm);
+    else requireContentPerm(caller, col);
 
     const db = adminDb();
     const ref = db.collection(col).doc(id);

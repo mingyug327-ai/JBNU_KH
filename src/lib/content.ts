@@ -74,11 +74,18 @@ export interface LedgerRevision {
   before: Omit<LedgerEntry, "id" | "revisions">;
 }
 
+/**
+ * 서버 API(/api/content/…)로 쓰는 메뉴. perm 권한(또는 최고관리자)이 있어야 쓸 수 있고,
+ * adminOnly면 최고관리자만 쓸 수 있다.
+ */
 export const CONTENT_COLLECTIONS = {
-  notices: { perm: "promo", label: "공지" },
-  partners: { perm: "external", label: "제휴·홍보" },
-  ledger: { perm: "finance", label: "회계내역" },
-} as const satisfies Record<string, { perm: PermissionKey; label: string }>;
+  notices: { perm: "promo", label: "공지", adminOnly: false },
+  partners: { perm: "external", label: "제휴·홍보", adminOnly: false },
+  ledger: { perm: "finance", label: "회계내역", adminOnly: false },
+  lost: { perm: "welfare", label: "분실물", adminOnly: false },
+  items: { perm: "welfare", label: "복지물품", adminOnly: true },
+  facilities: { perm: "welfare", label: "시설", adminOnly: true },
+} as const satisfies Record<string, { perm: PermissionKey; label: string; adminOnly: boolean }>;
 
 export type ContentCollection = keyof typeof CONTENT_COLLECTIONS;
 
