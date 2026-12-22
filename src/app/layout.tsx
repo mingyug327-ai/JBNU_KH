@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Suspense } from "react";
 import { Header, HeaderFallback } from "@/components/Header";
+import { PhoneReminder } from "@/components/PhoneReminder";
 import { OnboardingGate } from "@/components/OnboardingGate";
 import { AuthProvider } from "@/lib/auth/AuthProvider";
 import "./globals.css";
@@ -27,6 +28,9 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
           </Suspense>
           <Suspense fallback={<HeaderFallback />}>
             <Header />
+          </Suspense>
+          <Suspense fallback={null}>
+            <PhoneReminder />
           </Suspense>
           <main className="mx-auto w-full max-w-5xl flex-1 px-4">{children}</main>
           <footer className="mt-16 border-t border-neutral-200 py-8 text-xs leading-relaxed text-neutral-500">

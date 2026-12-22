@@ -2,7 +2,7 @@
 
 import { where } from "firebase/firestore";
 import Link from "next/link";
-import type { ReactNode } from "react";
+import { useState, type FormEvent, type ReactNode } from "react";
 import { RequireLogin } from "@/components/RequireLogin";
 import type { Registration } from "@/lib/events";
 import { useCollection } from "@/lib/hooks/firestore";
@@ -18,8 +18,8 @@ import {
   type Rental,
   type Reservation,
 } from "@/lib/welfare";
-import { useAuth } from "@/lib/auth/AuthProvider";
-import { PERMISSION_KEYS, PERMISSIONS } from "@/lib/types";
+import { apiFetch, useAuth } from "@/lib/auth/AuthProvider";
+import { formatPhone, normalizePhone, PERMISSION_KEYS, PERMISSIONS, PHONE_PATTERN } from "@/lib/types";
 
 export default function MyPage() {
   return (
@@ -41,6 +41,7 @@ function Content() {
         <Row label="이름" value={profile.name} />
         <Row label="학번" value={profile.studentId} />
         <Row label="학과" value={profile.department} />
+        <Row label="휴대폰" value={<PhoneField current={profile.phone} />} />
         <Row label="로그인" value={profile.provider === "kakao" ? "카카오" : `구글 (${profile.email ?? ""})`} />
         <Row
           label="재학 확인"
@@ -66,6 +67,63 @@ function Content() {
         로그아웃
       </button>
     </div>
+  );
+}
+
+function PhoneField({ current }: { current?: string }) {
+  const [editing, setEditing] = useState(!current);
+  const [value, setValue] = useState(current ? formatPhone(current) : "");
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+
+  async function save(e: FormEvent) {
+    e.preventDefault();
+    setError(null);
+    if (!PHONE_PATTERN.test(normalizePhone(value))) {
+      setError("예: 010-1234-5678");
+      return;
+    }
+    setBusy(true);
+    try {
+      await apiFetch("/api/profile", { method: "PATCH", body: JSON.stringify({ phone: value }) });
+      setEditing(false);
+    } catch (err) {
+      setError((err as Error).message);
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  if (!editing) {
+    return (
+      <span className="flex items-center gap-3">
+        {formatPhone(current)}
+        <button type="button" onClick={() => setEditing(true)} className="text-xs text-neutral-500 underline">
+          바꾸기
+        </button>
+      </span>
+    );
+  }
+  return (
+    <form onSubmit={save} className="space-y-1">
+      <div className="flex gap-2">
+        <input
+          className="input py-1.5"
+          type="tel"
+          inputMode="tel"
+          aria-label="휴대폰 번호"
+          placeholder="010-1234-5678"
+          maxLength={13}
+          value={value}
+          onChange={(e) => setValue(e.target.value)}
+        />
+        <button type="submit" disabled={busy} className="btn-primary shrink-0 px-3 py-1.5 text-xs">
+          저장
+        </button>
+      </div>
+      {!current && <p className="text-xs text-amber-700">대여·예약 연락을 위해 등록해 주세요.</p>}
+      {error && <p className="text-xs text-red-600">{error}</p>}
+    </form>
   );
 }
 

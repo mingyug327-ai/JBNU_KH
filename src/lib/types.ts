@@ -17,6 +17,8 @@ export interface UserProfile {
   name: string;
   studentId: string;
   department: string;
+  /** 휴대폰 번호(숫자만, 예: 01012345678). 예전 가입자는 없을 수 있다. */
+  phone?: string;
   email: string | null;
   provider: "google" | "kakao";
   role: Role;
@@ -45,6 +47,21 @@ export const STUDENT_ID_PATTERN = /^\d{6,10}$/;
 
 export function normalizeStudentId(v: unknown): string {
   return String(v ?? "").replace(/[^0-9]/g, "");
+}
+
+/** 휴대폰 번호: 010으로 시작하는 숫자 10~11자리 */
+export const PHONE_PATTERN = /^01[016789]\d{7,8}$/;
+
+export function normalizePhone(v: unknown): string {
+  return String(v ?? "").replace(/[^0-9]/g, "");
+}
+
+/** 01012345678 → 010-1234-5678 */
+export function formatPhone(v: string | undefined | null): string {
+  const d = normalizePhone(v);
+  if (d.length === 11) return `${d.slice(0, 3)}-${d.slice(3, 7)}-${d.slice(7)}`;
+  if (d.length === 10) return `${d.slice(0, 3)}-${d.slice(3, 6)}-${d.slice(6)}`;
+  return d;
 }
 
 export function normalizeName(v: unknown): string {

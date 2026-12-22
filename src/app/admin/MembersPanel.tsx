@@ -4,7 +4,7 @@ import { collection, limit, onSnapshot, orderBy, query } from "firebase/firestor
 import { useEffect, useMemo, useState } from "react";
 import { apiFetch, useAuth } from "@/lib/auth/AuthProvider";
 import { clientDb } from "@/lib/firebase/client";
-import { PERMISSION_KEYS, PERMISSIONS, type PermissionKey, type UserProfile } from "@/lib/types";
+import { formatPhone, normalizePhone, PERMISSION_KEYS, PERMISSIONS, type PermissionKey, type UserProfile } from "@/lib/types";
 
 const PAGE = 500;
 
@@ -34,7 +34,13 @@ export function MembersPanel() {
       if (filter === "unverified" && m.verified) return false;
       if (filter === "staff" && m.role === "student") return false;
       if (!term) return true;
-      return m.name.includes(term) || m.studentId.includes(term) || (m.email ?? "").includes(term);
+      const digits = normalizePhone(term);
+      return (
+        m.name.includes(term) ||
+        m.studentId.includes(term) ||
+        (m.email ?? "").includes(term) ||
+        (digits.length >= 4 && (m.phone ?? "").includes(digits))
+      );
     });
   }, [members, q, filter]);
 
@@ -76,7 +82,7 @@ export function MembersPanel() {
       )}
 
       <div className="flex flex-col gap-2 sm:flex-row">
-        <input className="input sm:max-w-xs" placeholder="이름·학번·이메일 검색" value={q} onChange={(e) => setQ(e.target.value)} />
+        <input className="input sm:max-w-xs" placeholder="이름·학번·이메일·전화번호 검색" value={q} onChange={(e) => setQ(e.target.value)} />
         <select className="input sm:w-40" value={filter} onChange={(e) => setFilter(e.target.value as typeof filter)}>
           <option value="all">전체</option>
           <option value="unverified">미확인만</option>
@@ -103,6 +109,15 @@ export function MembersPanel() {
                 </p>
                 <p className="truncate text-xs text-neutral-500">
                   {m.department} · {m.provider === "kakao" ? "카카오" : m.email}
+                </p>
+                <p className="text-sm">
+                  {m.phone ? (
+                    <a href={`tel:${m.phone}`} className="underline underline-offset-2">
+                      {formatPhone(m.phone)}
+                    </a>
+                  ) : (
+                    <span className="text-xs text-neutral-400">전화번호 미등록</span>
+                  )}
                 </p>
               </div>
               <div className="flex items-center gap-2">
