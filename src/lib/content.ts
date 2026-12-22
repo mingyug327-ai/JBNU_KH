@@ -85,6 +85,7 @@ export const CONTENT_COLLECTIONS = {
   lost: { perm: "welfare", label: "분실물", adminOnly: false },
   items: { perm: "welfare", label: "복지물품", adminOnly: true },
   facilities: { perm: "welfare", label: "시설", adminOnly: true },
+  events: { perm: "event", label: "학사일정·행사", adminOnly: false },
 } as const satisfies Record<string, { perm: PermissionKey; label: string; adminOnly: boolean }>;
 
 export type ContentCollection = keyof typeof CONTENT_COLLECTIONS;

@@ -1,6 +1,23 @@
 "use client";
 
+import { where } from "firebase/firestore";
+import Link from "next/link";
+import type { ReactNode } from "react";
 import { RequireLogin } from "@/components/RequireLogin";
+import type { Registration } from "@/lib/events";
+import { useCollection } from "@/lib/hooks/firestore";
+import { useNow } from "@/lib/hooks/now";
+import {
+  dateLabel,
+  hhmm,
+  kstParts,
+  RENTAL_STATUS_LABEL,
+  RESERVATION_STATUS_LABEL,
+  rentalState,
+  timeLabel,
+  type Rental,
+  type Reservation,
+} from "@/lib/welfare";
 import { useAuth } from "@/lib/auth/AuthProvider";
 import { PERMISSION_KEYS, PERMISSIONS } from "@/lib/types";
 
@@ -43,12 +60,7 @@ function Content() {
         )}
       </dl>
 
-      <section className="mt-10">
-        <h2 className="font-bold">내 신청 내역</h2>
-        <p className="mt-2 rounded-lg border border-dashed border-neutral-300 p-6 text-center text-sm text-neutral-500">
-          대여·예약·행사 신청 기능이 열리면 여기에 보여요.
-        </p>
-      </section>
+      <MyActivity uid={profile.uid} />
 
       <button type="button" onClick={logout} className="btn-outline mt-10 w-full">
         로그아웃
@@ -63,5 +75,64 @@ function Row({ label, value }: { label: string; value: React.ReactNode }) {
       <dt className="w-20 shrink-0 text-neutral-500">{label}</dt>
       <dd className="min-w-0 break-all">{value}</dd>
     </div>
+  );
+}
+
+function MyActivity({ uid }: { uid: string }) {
+  const now = useNow();
+  const rentals = useCollection<Rental>("rentals", [where("uid", "==", uid)], uid).data;
+  const reservations = useCollection<Reservation>("reservations", [where("uid", "==", uid)], uid).data;
+  const regs = useCollection<Registration>("registrations", [where("uid", "==", uid)], uid).data;
+  if (!now) return null;
+  const today = kstParts(now).date;
+
+  return (
+    <div className="mt-10 space-y-8">
+      <Section title="복지물품 대여" href="/rental" items={rentals && [...rentals].sort((a, b) => b.createdAt - a.createdAt).slice(0, 10).map((r) => {
+        const st = rentalState(r, now);
+        const overdue = st === "out" && r.dueDate && r.dueDate < today;
+        return (
+          <li key={r.id} className="flex justify-between gap-3 py-2">
+            <span>{r.itemName}</span>
+            <span className={overdue ? "font-semibold text-red-600" : "text-neutral-500"}>
+              {RENTAL_STATUS_LABEL[st]}
+              {st === "out" && r.dueDate ? ` · ${dateLabel(r.dueDate)}까지` : ` · ${timeLabel(r.createdAt)}`}
+            </span>
+          </li>
+        );
+      })} />
+      <Section title="시설예약" href="/facilities" items={reservations && [...reservations].sort((a, b) => b.date.localeCompare(a.date) || b.startMin - a.startMin).slice(0, 10).map((r) => (
+        <li key={r.id} className="flex justify-between gap-3 py-2">
+          <span>{r.facilityName}</span>
+          <span className="text-neutral-500">
+            {dateLabel(r.date)} {hhmm(r.startMin)}~{hhmm(r.endMin)} · {r.status === "confirmed" && r.date < today ? "이용 완료" : RESERVATION_STATUS_LABEL[r.status]}
+          </span>
+        </li>
+      ))} />
+      <Section title="행사 신청" href="/calendar" items={regs && [...regs].sort((a, b) => b.eventDate.localeCompare(a.eventDate)).slice(0, 10).map((r) => (
+        <li key={r.id} className="flex justify-between gap-3 py-2">
+          <span>{r.eventTitle}</span>
+          <span className="text-neutral-500">{dateLabel(r.eventDate)}</span>
+        </li>
+      ))} />
+    </div>
+  );
+}
+
+function Section({ title, href, items }: { title: string; href: string; items: ReactNode[] | null }) {
+  return (
+    <section>
+      <div className="flex items-baseline justify-between">
+        <h2 className="font-bold">{title}</h2>
+        <Link href={href} className="text-xs text-neutral-500 underline">바로가기</Link>
+      </div>
+      {items === null ? (
+        <p className="mt-2 text-sm text-neutral-400">불러오는 중…</p>
+      ) : items.length === 0 ? (
+        <p className="mt-2 text-sm text-neutral-400">내역이 없어요.</p>
+      ) : (
+        <ul className="mt-1 divide-y divide-neutral-100 text-sm">{items}</ul>
+      )}
+    </section>
   );
 }

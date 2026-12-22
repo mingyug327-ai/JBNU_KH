@@ -31,3 +31,12 @@ export function createReservation(data: {
 export function reservationAction(id: string, action: "cancel" | "noshow", extra: { dutyName?: string } = {}) {
   return post(`/api/reservations/${encodeURIComponent(id)}`, { action, ...extra });
 }
+
+export function registerEvent(eventId: string, answers: string[]) {
+  return post(`/api/events/${encodeURIComponent(eventId)}/register`, { answers });
+}
+
+export function unregisterEvent(eventId: string, uid?: string) {
+  const q = uid ? `?uid=${encodeURIComponent(uid)}` : "";
+  return apiFetch(`/api/events/${encodeURIComponent(eventId)}/register${q}`, { method: "DELETE" });
+}

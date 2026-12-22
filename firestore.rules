@@ -84,7 +84,17 @@ service cloud.firestore {
       allow write: if false;
     }
 
-    // 다른 컬렉션(행사 등)은 기능을 만들 때 규칙을 추가한다.
+    // 학사일정·행사는 누구나 보고, 신청 명단은 본인 또는 행사 권한만 본다.
+    match /events/{id} {
+      allow read: if true;
+      allow write: if false;
+    }
+    match /registrations/{id} {
+      allow read: if signedIn() && (resource.data.uid == request.auth.uid || hasPerm('event'));
+      allow write: if false;
+    }
+
+    // 그 밖의 컬렉션은 막아 둔다.
     match /{document=**} {
       allow read, write: if false;
     }
