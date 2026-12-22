@@ -4,7 +4,7 @@ import { useRouter, useSearchParams } from "next/navigation";
 import { useEffect, useState, type FormEvent } from "react";
 import { apiFetch, useAuth } from "@/lib/auth/AuthProvider";
 import { safeNext } from "@/lib/safeNext";
-import { DEPARTMENT_SUGGESTIONS, STUDENT_ID_PATTERN, normalizeStudentId } from "@/lib/types";
+import { DEPARTMENT_SUGGESTIONS, PHONE_PATTERN, STUDENT_ID_PATTERN, normalizePhone, normalizeStudentId } from "@/lib/types";
 
 export function OnboardingForm() {
   const { loading, user, profile } = useAuth();
@@ -13,6 +13,7 @@ export function OnboardingForm() {
   const [nameInput, setName] = useState<string | null>(null);
   const [studentId, setStudentId] = useState("");
   const [department, setDepartment] = useState("");
+  const [phone, setPhone] = useState("");
   const [agree, setAgree] = useState(false);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -33,11 +34,15 @@ export function OnboardingForm() {
       setError("학번은 숫자만 입력해 주세요.");
       return;
     }
+    if (!PHONE_PATTERN.test(normalizePhone(phone))) {
+      setError("휴대폰 번호를 확인해 주세요. 예: 010-1234-5678");
+      return;
+    }
     setBusy(true);
     try {
       await apiFetch("/api/profile", {
         method: "POST",
-        body: JSON.stringify({ name, studentId, department }),
+        body: JSON.stringify({ name, studentId, department, phone }),
       });
       // 회원 문서가 생기면 AuthProvider가 감지해 위 effect가 이동시킨다.
     } catch (err) {
@@ -81,10 +86,24 @@ export function OnboardingForm() {
           ))}
         </datalist>
       </label>
+      <label className="block">
+        <span className="block text-sm font-semibold">휴대폰 번호</span>
+        <input
+          className="input mt-1"
+          value={phone}
+          onChange={(e) => setPhone(e.target.value)}
+          required
+          type="tel"
+          inputMode="tel"
+          autoComplete="tel"
+          placeholder="예: 010-1234-5678"
+          maxLength={13}
+        />
+      </label>
       <label className="flex items-start gap-2 text-sm text-neutral-700">
         <input type="checkbox" className="mt-1" checked={agree} onChange={(e) => setAgree(e.target.checked)} required />
         <span>
-          학생회 서비스 이용(대여·예약·행사 신청, 재학 확인)을 위해 이름·학번·학과를 수집하는 데 동의해요. 탈퇴를 요청하면 지워요.
+          학생회 서비스 이용(대여·예약·행사 신청, 재학 확인)을 위해 이름·학번·학과·휴대폰 번호를 수집하는 데 동의해요. 번호는 대여·예약 관련 연락에만 쓰고 학생회 관리자만 봐요. 탈퇴를 요청하면 지워요.
         </span>
       </label>
       {error && <p className="text-sm text-red-600">{error}</p>}

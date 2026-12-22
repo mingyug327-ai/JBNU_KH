@@ -60,6 +60,7 @@ async function login(page, email) {
   await p.getByLabel("이름", { exact: true }).fill("새내기");
   await p.getByLabel("학번", { exact: true }).fill("202612345");
   await p.getByLabel("학과", { exact: true }).fill("회계학과");
+  await p.getByLabel("휴대폰 번호", { exact: true }).fill("010-1234-5678");
   await p.locator('input[type="checkbox"]').check();
   await p.screenshot({ path: `${SHOT}/01-onboarding.png` });
   await p.getByRole("button", { name: "시작하기" }).click();
