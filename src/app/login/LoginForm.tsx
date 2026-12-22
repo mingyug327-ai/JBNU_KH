@@ -91,6 +91,7 @@ export function LoginForm() {
         </button>
       )}
 
+      <p className="text-xs text-neutral-500">이미 가입했다면 처음 가입한 방법(카카오 또는 구글)으로 로그인해 주세요.</p>
       {error && <p className="text-sm text-red-600">{error}</p>}
     </div>
   );
