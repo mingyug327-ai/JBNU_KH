@@ -10,7 +10,7 @@ import { useCollection } from "@/lib/hooks/firestore";
 
 export function PartnersPage() {
   const { can } = useAuth();
-  const staff = can("external");
+  const staff = can("promo");
   const [tab, setTab] = useState<PartnerKind>("partner");
   const [showHidden, setShowHidden] = useState(false);
   const [cat, setCat] = useState("");

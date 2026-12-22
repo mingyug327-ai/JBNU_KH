@@ -1,10 +1,9 @@
 /** 집행부 권한: 부서 이름이 아니라 메뉴 묶음 단위로 체크한다. */
 export const PERMISSIONS = {
-  welfare: { label: "복지", desc: "복지물품 대여(수령·반납), 시설예약 현황, 분실물, 재학 확인" },
-  finance: { label: "재정", desc: "회계내역" },
-  external: { label: "대외", desc: "제휴·홍보" },
+  welfare: { label: "복지", desc: "복지물품 대여(물품 관리·수령·반납), 시설예약(시설 관리·현황), 분실물, 재학 확인" },
+  promo: { label: "홍보", desc: "제휴·홍보, 공지" },
+  finance: { label: "사무", desc: "회계내역" },
   event: { label: "행사", desc: "학사일정·행사 달력, 행사 신청 양식과 명단" },
-  promo: { label: "홍보", desc: "공지" },
 } as const;
 
 export type PermissionKey = keyof typeof PERMISSIONS;

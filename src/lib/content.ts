@@ -80,11 +80,11 @@ export interface LedgerRevision {
  */
 export const CONTENT_COLLECTIONS = {
   notices: { perm: "promo", label: "공지", adminOnly: false },
-  partners: { perm: "external", label: "제휴·홍보", adminOnly: false },
+  partners: { perm: "promo", label: "제휴·홍보", adminOnly: false },
   ledger: { perm: "finance", label: "회계내역", adminOnly: false },
   lost: { perm: "welfare", label: "분실물", adminOnly: false },
-  items: { perm: "welfare", label: "복지물품", adminOnly: true },
-  facilities: { perm: "welfare", label: "시설", adminOnly: true },
+  items: { perm: "welfare", label: "복지물품", adminOnly: false },
+  facilities: { perm: "welfare", label: "시설", adminOnly: false },
   events: { perm: "event", label: "학사일정·행사", adminOnly: false },
 } as const satisfies Record<string, { perm: PermissionKey; label: string; adminOnly: boolean }>;
 

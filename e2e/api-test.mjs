@@ -57,7 +57,9 @@ ok((await api(s1, "PATCH", `/api/admin/users/${duty.uid}`, { permissions: { welf
 ok((await api(admin, "PATCH", `/api/admin/users/${duty.uid}`, { permissions: { welfare: true } })).status === 200, "관리자가 공용 계정에 복지 권한");
 
 console.log("물품·시설 등록");
-ok((await api(duty, "POST", "/api/content/items", { name: "우산", stock: 1, loanDays: 1 })).status === 403, "복지 권한도 물품 등록은 못 함(최고관리자만)");
+ok((await api(s1, "POST", "/api/content/items", { name: "우산", stock: 1, loanDays: 1 })).status === 403, "학생은 물품 등록 못 함");
+ok((await api(duty, "POST", "/api/content/facilities", { name: "회의실", openMin: 540, closeMin: 1080, maxMin: 60 })).status === 200, "복지 권한은 시설 등록 가능");
+ok((await api(duty, "POST", "/api/content/partners", { kind: "partner", name: "카페", content: "10%" })).status === 403, "복지 권한은 제휴 등록 못 함");
 const item = await api(admin, "POST", "/api/content/items", { name: "우산", description: "", stock: 1, loanDays: 1, visible: true });
 ok(item.status === 200, "관리자 물품 등록");
 const item2 = await api(admin, "POST", "/api/content/items", { name: "보조배터리", stock: 5, loanDays: 0, visible: true });

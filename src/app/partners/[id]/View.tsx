@@ -14,7 +14,7 @@ export function PartnerDetail() {
   const { data: p } = useDocument<Partner>("partners", id);
 
   if (p === undefined) return <Loading />;
-  if (p === null || (!isLive(p) && !can("external"))) {
+  if (p === null || (!isLive(p) && !can("promo"))) {
     return <div className="py-10"><Empty>게시가 끝났거나 없는 게시물이에요.</Empty></div>;
   }
 
@@ -54,7 +54,7 @@ export function PartnerDetail() {
           {p.kind === "partner" ? "지도·안내 보기" : "자세히 보기"}
         </a>
       )}
-      {can("external") && (
+      {can("promo") && (
         <div className="mt-8 border-t border-neutral-200 pt-6">
           <Link href={`/partners/${p.id}/edit`} className="btn-outline">
             수정

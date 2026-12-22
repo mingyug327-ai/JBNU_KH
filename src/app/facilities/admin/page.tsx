@@ -12,7 +12,7 @@ import { hhmm, type Facility } from "@/lib/welfare";
 
 export default function FacilitiesAdminPage() {
   return (
-    <RequireLogin admin>
+    <RequireLogin perm="welfare">
       <PageHeader title="시설 관리" desc="예약받을 시설과 시간을 정해요." />
       <div className="mb-4">
         <Link href="/facilities" className="text-sm text-neutral-500 underline">← 시설예약으로</Link>

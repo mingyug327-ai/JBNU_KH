@@ -13,7 +13,7 @@ import { availableCount, type Item } from "@/lib/welfare";
 
 export default function ItemsAdminPage() {
   return (
-    <RequireLogin admin>
+    <RequireLogin perm="welfare">
       <PageHeader title="물품 관리" desc="대여할 물품과 수량을 정해요. 숨기면 학생 화면에서 안 보여요." />
       <div className="mb-4">
         <Link href="/rental" className="text-sm text-neutral-500 underline">← 대여 화면으로</Link>
