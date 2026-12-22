@@ -27,6 +27,8 @@ export interface UserProfile {
   verifiedBy: "roster" | "manual" | null;
   /** 연체 등으로 대여가 정지된 상태 */
   suspended: boolean;
+  /** 시설예약 노쇼 횟수 */
+  noShowCount?: number;
   createdAt: number;
   updatedAt: number;
 }

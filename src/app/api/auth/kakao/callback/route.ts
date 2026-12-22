@@ -4,6 +4,7 @@ import { adminAuth } from "@/lib/firebase/admin";
 const STATE_COOKIE = "kakao_oauth_state";
 
 function fail(req: NextRequest, code: string) {
+  console.warn("kakao login fail", code);
   const res = NextResponse.redirect(new URL(`/login?error=${code}`, req.url));
   res.cookies.delete({ name: STATE_COOKIE, path: "/api/auth/kakao" });
   return res;
@@ -51,7 +52,10 @@ export async function GET(req: NextRequest) {
       headers: { Authorization: `Bearer ${access_token}` },
       cache: "no-store",
     });
-    if (!meRes.ok) return fail(req, "kakao_profile");
+    if (!meRes.ok) {
+      console.error("kakao profile error", meRes.status, await meRes.text());
+      return fail(req, "kakao_profile");
+    }
     const me = (await meRes.json()) as { id: number };
 
     const firebaseToken = await adminAuth().createCustomToken(`kakao:${me.id}`, { provider: "kakao" });

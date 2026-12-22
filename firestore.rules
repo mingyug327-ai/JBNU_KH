@@ -55,7 +55,36 @@ service cloud.firestore {
       }
     }
 
-    // 다른 컬렉션(대여, 예약 등)은 기능을 만들 때 규칙을 추가한다.
+    // 복지물품·시설·분실물 목록은 누구나 본다. 쓰기는 서버 API로만.
+    match /items/{id} {
+      allow read: if true;
+      allow write: if false;
+    }
+    match /facilities/{id} {
+      allow read: if true;
+      allow write: if false;
+      // 날짜별 예약 현황(시간만, 개인정보 없음)
+      match /days/{date} {
+        allow read: if true;
+        allow write: if false;
+      }
+    }
+    match /lost/{id} {
+      allow read: if true;
+      allow write: if false;
+    }
+
+    // 대여 신청·시설예약은 본인 것 또는 복지 권한만 본다.
+    match /rentals/{id} {
+      allow read: if signedIn() && (resource.data.uid == request.auth.uid || hasPerm('welfare'));
+      allow write: if false;
+    }
+    match /reservations/{id} {
+      allow read: if signedIn() && (resource.data.uid == request.auth.uid || hasPerm('welfare'));
+      allow write: if false;
+    }
+
+    // 다른 컬렉션(행사 등)은 기능을 만들 때 규칙을 추가한다.
     match /{document=**} {
       allow read, write: if false;
     }

@@ -1,7 +1,6 @@
 import { handleUpload, type HandleUploadBody } from "@vercel/blob/client";
-import { CONTENT_COLLECTIONS } from "@/lib/content";
-import { asCollection } from "@/lib/server/content";
-import { errorResponse, getCaller, HttpError, requirePermission } from "@/lib/server/session";
+import { asCollection, requireContentPerm } from "@/lib/server/content";
+import { errorResponse, getCaller, HttpError } from "@/lib/server/session";
 
 const MAX_BYTES = 20 * 1024 * 1024;
 const ALLOWED = [
@@ -39,7 +38,7 @@ export async function POST(req: Request) {
       onBeforeGenerateToken: async (pathname, clientPayload) => {
         const col = asCollection(clientPayload ?? "");
         const caller = await getCaller(req);
-        requirePermission(caller, CONTENT_COLLECTIONS[col].perm);
+        requireContentPerm(caller, col);
         if (!pathname.startsWith(`${col}/`)) throw new HttpError(400, "업로드 경로가 잘못됐어요.");
         return {
           allowedContentTypes: ALLOWED,

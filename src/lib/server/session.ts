@@ -45,6 +45,13 @@ export function requireAdmin(c: Caller) {
   if (!isAdmin(c)) throw new HttpError(403, "최고관리자만 할 수 있어요.");
 }
 
+/** 공용 계정 등 최고관리자가 아닌 집행부는 처리할 때 당번 이름을 남긴다. */
+export function dutyNameOf(caller: Caller, v: unknown): string | undefined {
+  const name = typeof v === "string" ? v.trim().slice(0, 20) : "";
+  if (!isAdmin(caller) && !name) throw new HttpError(400, "처리하는 당번 이름을 적어 주세요.");
+  return name || undefined;
+}
+
 export function requirePermission(c: Caller, key: PermissionKey) {
   if (isAdmin(c)) return;
   if (!c.profile?.permissions?.[key]) throw new HttpError(403, "이 작업을 할 권한이 없어요.");

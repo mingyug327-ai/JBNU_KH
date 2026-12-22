@@ -6,11 +6,24 @@ import {
   type ContentCollection,
   type FileRef,
 } from "@/lib/content";
-import { HttpError } from "@/lib/server/session";
+import { HttpError, requireAdmin, requirePermission, type Caller } from "@/lib/server/session";
 
 export function asCollection(v: string): ContentCollection {
   if (!(v in CONTENT_COLLECTIONS)) throw new HttpError(404, "없는 메뉴예요.");
   return v as ContentCollection;
+}
+
+/** 메뉴별 쓰기 권한 확인 */
+export function requireContentPerm(caller: Caller, col: ContentCollection) {
+  const c = CONTENT_COLLECTIONS[col];
+  if (c.adminOnly) requireAdmin(caller);
+  else requirePermission(caller, c.perm);
+}
+
+function int(v: unknown, field: string, min: number, max: number): number {
+  const n = Number(v);
+  if (!Number.isInteger(n) || n < min || n > max) throw new HttpError(400, `${field}은(는) ${min}~${max} 사이 숫자로 넣어 주세요.`);
+  return n;
 }
 
 const DATE = /^\d{4}-\d{2}-\d{2}$/;
@@ -93,6 +106,43 @@ export function validate(col: ContentCollection, b: Record<string, unknown>): Re
         location: str(b.location, "위치", { max: 200, required: false }),
         startDate,
         endDate,
+      };
+    }
+    case "lost":
+      return {
+        title: str(b.title, "물건 이름", { max: 60 }),
+        place: str(b.place, "습득 장소", { max: 100, required: false }),
+        foundDate: date(b.foundDate, "습득일", true),
+        description: str(b.description, "설명", { max: 1000, required: false }),
+        image: files(b.image ? [b.image] : [], 1)[0] ?? null,
+        status: b.status === "returned" ? "returned" : "keeping",
+      };
+    case "items":
+      return {
+        name: str(b.name, "물품 이름", { max: 40 }),
+        description: str(b.description, "설명", { max: 500, required: false }),
+        stock: int(b.stock, "수량", 0, 999),
+        loanDays: int(b.loanDays, "대여 기간", 0, 30),
+        image: files(b.image ? [b.image] : [], 1)[0] ?? null,
+        visible: b.visible !== false,
+      };
+    case "facilities": {
+      const openMin = int(b.openMin, "시작 시간", 0, 24 * 60);
+      const closeMin = int(b.closeMin, "끝 시간", 0, 24 * 60);
+      if (openMin % 30 || closeMin % 30) throw new HttpError(400, "시간은 30분 단위로 넣어 주세요.");
+      if (closeMin <= openMin) throw new HttpError(400, "끝 시간이 시작 시간보다 늦어야 해요.");
+      const maxMin = int(b.maxMin, "최대 이용 시간", 30, 24 * 60);
+      if (maxMin % 30) throw new HttpError(400, "최대 이용 시간은 30분 단위로 넣어 주세요.");
+      return {
+        name: str(b.name, "시설 이름", { max: 40 }),
+        description: str(b.description, "설명", { max: 1000, required: false }),
+        location: str(b.location, "위치", { max: 100, required: false }),
+        image: files(b.image ? [b.image] : [], 1)[0] ?? null,
+        openMin,
+        closeMin,
+        maxMin,
+        weekdaysOnly: b.weekdaysOnly === true,
+        visible: b.visible !== false,
       };
     }
     case "ledger": {
