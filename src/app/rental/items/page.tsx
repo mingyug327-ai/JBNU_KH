@@ -104,20 +104,20 @@ function ItemForm({ initial, onDone }: { initial?: Item; onDone: () => void }) {
   return (
     <form onSubmit={submit} className="max-w-xl space-y-4 rounded-lg border border-neutral-300 p-4">
       <label className="block">
-        <span className="text-sm font-semibold">물품 이름</span>
+        <span className="block text-sm font-semibold">물품 이름</span>
         <input className="input mt-1" value={name} onChange={(e) => setName(e.target.value)} required maxLength={40} placeholder="예: 장우산" />
       </label>
       <label className="block">
-        <span className="text-sm font-semibold">설명 (선택)</span>
+        <span className="block text-sm font-semibold">설명 (선택)</span>
         <textarea className="input mt-1 min-h-20" value={description} onChange={(e) => setDescription(e.target.value)} maxLength={500} />
       </label>
       <div className="flex gap-4">
         <label className="block">
-          <span className="text-sm font-semibold">전체 수량</span>
+          <span className="block text-sm font-semibold">전체 수량</span>
           <input className="input mt-1 w-28" type="number" min={0} max={999} value={stock} onChange={(e) => setStock(e.target.value)} required />
         </label>
         <label className="block">
-          <span className="text-sm font-semibold">대여 기간(일)</span>
+          <span className="block text-sm font-semibold">대여 기간(일)</span>
           <input className="input mt-1 w-28" type="number" min={0} max={30} value={loanDays} onChange={(e) => setLoanDays(e.target.value)} required />
           <span className="text-xs text-neutral-500">0이면 당일 반납</span>
         </label>

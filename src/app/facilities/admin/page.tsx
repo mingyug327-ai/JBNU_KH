@@ -117,28 +117,28 @@ function FacilityForm({ initial, onDone }: { initial?: Facility; onDone: () => v
   return (
     <form onSubmit={submit} className="max-w-xl space-y-4 rounded-lg border border-neutral-300 p-4">
       <label className="block">
-        <span className="text-sm font-semibold">시설 이름</span>
+        <span className="block text-sm font-semibold">시설 이름</span>
         <input className="input mt-1" value={name} onChange={(e) => setName(e.target.value)} required maxLength={40} placeholder="예: 세미나실" />
       </label>
       <label className="block">
-        <span className="text-sm font-semibold">위치 (선택)</span>
+        <span className="block text-sm font-semibold">위치 (선택)</span>
         <input className="input mt-1" value={location} onChange={(e) => setLocation(e.target.value)} maxLength={100} placeholder="예: 경상대학 1호관 2층" />
       </label>
       <label className="block">
-        <span className="text-sm font-semibold">안내 (선택)</span>
+        <span className="block text-sm font-semibold">안내 (선택)</span>
         <textarea className="input mt-1 min-h-20" value={description} onChange={(e) => setDescription(e.target.value)} maxLength={1000} placeholder="수용 인원, 이용 수칙 등" />
       </label>
       <div className="flex flex-wrap gap-4">
         <label className="block">
-          <span className="text-sm font-semibold">시작</span>
+          <span className="block text-sm font-semibold">시작</span>
           <input className="input mt-1 w-32" type="time" step={1800} value={open} onChange={(e) => setOpen(e.target.value)} required />
         </label>
         <label className="block">
-          <span className="text-sm font-semibold">끝</span>
+          <span className="block text-sm font-semibold">끝</span>
           <input className="input mt-1 w-32" type="time" step={1800} value={close} onChange={(e) => setClose(e.target.value)} required />
         </label>
         <label className="block">
-          <span className="text-sm font-semibold">한 번에 최대</span>
+          <span className="block text-sm font-semibold">한 번에 최대</span>
           <select className="input mt-1 w-32" value={maxHours} onChange={(e) => setMaxHours(e.target.value)}>
             {[0.5, 1, 1.5, 2, 3, 4, 6, 8, 12].map((h) => (
               <option key={h} value={h}>{h}시간</option>

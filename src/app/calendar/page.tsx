@@ -247,7 +247,7 @@ function RegisterBox({ ev, uid, state }: { ev: CalEvent; uid: string; state: Ret
       </p>
       {ev.questions.map((q, i) => (
         <label key={i} className="block">
-          <span className="text-sm font-semibold">{q}</span>
+          <span className="block text-sm font-semibold">{q}</span>
           <input
             className="input mt-1"
             value={answers[i]}

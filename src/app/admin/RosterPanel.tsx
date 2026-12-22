@@ -84,7 +84,7 @@ export function RosterPanel() {
       </div>
 
       <label className="block">
-        <span className="text-sm font-semibold">명단 파일</span>
+        <span className="block text-sm font-semibold">명단 파일</span>
         <input
           type="file"
           accept=".xlsx,.csv"

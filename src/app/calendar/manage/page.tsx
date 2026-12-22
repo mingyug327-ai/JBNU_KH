@@ -206,29 +206,29 @@ function EventForm({ initial, onDone }: { initial?: CalEvent; onDone: () => void
         ))}
       </div>
       <label className="block">
-        <span className="text-sm font-semibold">제목</span>
+        <span className="block text-sm font-semibold">제목</span>
         <input className="input mt-1" value={title} onChange={(e) => setTitle(e.target.value)} required maxLength={80} placeholder={kind === "event" ? "예: 경상대학 축제" : "예: 기말고사"} />
       </label>
       <div className="flex flex-wrap gap-4">
         <label className="block">
-          <span className="text-sm font-semibold">시작일</span>
+          <span className="block text-sm font-semibold">시작일</span>
           <input className="input mt-1 w-44" type="date" value={startDate} onChange={(e) => setStartDate(e.target.value)} required />
         </label>
         <label className="block">
-          <span className="text-sm font-semibold">종료일 (하루면 비우기)</span>
+          <span className="block text-sm font-semibold">종료일 (하루면 비우기)</span>
           <input className="input mt-1 w-44" type="date" value={endDate} min={startDate} onChange={(e) => setEndDate(e.target.value)} />
         </label>
         <label className="block">
-          <span className="text-sm font-semibold">시간 (선택)</span>
+          <span className="block text-sm font-semibold">시간 (선택)</span>
           <input className="input mt-1 w-40" value={time} onChange={(e) => setTime(e.target.value)} maxLength={40} placeholder="18:00~21:00" />
         </label>
       </div>
       <label className="block">
-        <span className="text-sm font-semibold">장소 (선택)</span>
+        <span className="block text-sm font-semibold">장소 (선택)</span>
         <input className="input mt-1" value={place} onChange={(e) => setPlace(e.target.value)} maxLength={100} />
       </label>
       <label className="block">
-        <span className="text-sm font-semibold">내용 (선택)</span>
+        <span className="block text-sm font-semibold">내용 (선택)</span>
         <textarea className="input mt-1 min-h-28" value={description} onChange={(e) => setDescription(e.target.value)} maxLength={5000} />
       </label>
       <FileUpload collection="events" value={image} onChange={setImage} max={1} accept="image/*" label="포스터 (선택)" />
@@ -243,16 +243,16 @@ function EventForm({ initial, onDone }: { initial?: CalEvent; onDone: () => void
             <>
               <div className="flex flex-wrap gap-4">
                 <label className="block">
-                  <span className="text-sm font-semibold">정원 (0이면 제한 없음)</span>
+                  <span className="block text-sm font-semibold">정원 (0이면 제한 없음)</span>
                   <input className="input mt-1 w-32" type="number" min={0} max={10000} value={capacity} onChange={(e) => setCapacity(e.target.value)} />
                 </label>
                 <label className="block">
-                  <span className="text-sm font-semibold">신청 마감일 (비우면 시작 전날)</span>
+                  <span className="block text-sm font-semibold">신청 마감일 (비우면 시작 전날)</span>
                   <input className="input mt-1 w-44" type="date" value={regDeadline} max={startDate} onChange={(e) => setRegDeadline(e.target.value)} />
                 </label>
               </div>
               <div>
-                <span className="text-sm font-semibold">추가 질문 (선택, 최대 5개)</span>
+                <span className="block text-sm font-semibold">추가 질문 (선택, 최대 5개)</span>
                 <p className="text-xs text-neutral-500">이름·학번·학과는 자동으로 들어가요. 예: 연락처, 티셔츠 사이즈, 참석 인원</p>
                 <ul className="mt-2 space-y-2">
                   {questions.map((q, i) => (

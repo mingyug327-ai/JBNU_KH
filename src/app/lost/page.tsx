@@ -131,21 +131,21 @@ function LostForm({ initial, onDone }: { initial?: LostItem; onDone: () => void 
   return (
     <form onSubmit={submit} className="max-w-xl space-y-4 rounded-lg border-2 border-black p-4">
       <label className="block">
-        <span className="text-sm font-semibold">물건 이름</span>
+        <span className="block text-sm font-semibold">물건 이름</span>
         <input className="input mt-1" value={title} onChange={(e) => setTitle(e.target.value)} required maxLength={60} placeholder="예: 검정 에어팟 케이스" />
       </label>
       <div className="flex flex-wrap gap-4">
         <label className="block">
-          <span className="text-sm font-semibold">습득일</span>
+          <span className="block text-sm font-semibold">습득일</span>
           <input className="input mt-1 w-44" type="date" value={foundDate} onChange={(e) => setFoundDate(e.target.value)} required />
         </label>
         <label className="block flex-1">
-          <span className="text-sm font-semibold">습득 장소 (선택)</span>
+          <span className="block text-sm font-semibold">습득 장소 (선택)</span>
           <input className="input mt-1" value={place} onChange={(e) => setPlace(e.target.value)} maxLength={100} placeholder="예: 1호관 101호" />
         </label>
       </div>
       <label className="block">
-        <span className="text-sm font-semibold">설명 (선택)</span>
+        <span className="block text-sm font-semibold">설명 (선택)</span>
         <textarea className="input mt-1 min-h-20" value={description} onChange={(e) => setDescription(e.target.value)} maxLength={1000} placeholder="주인만 알 만한 특징(카드 이름 등)은 적지 말아 주세요." />
       </label>
       <FileUpload collection="lost" value={image} onChange={setImage} max={1} accept="image/*" label="사진 (선택)" />

@@ -49,11 +49,11 @@ export function OnboardingForm() {
   return (
     <form onSubmit={submit} className="mt-8 space-y-4">
       <label className="block">
-        <span className="text-sm font-semibold">이름</span>
+        <span className="block text-sm font-semibold">이름</span>
         <input className="input mt-1" value={name} onChange={(e) => setName(e.target.value)} required maxLength={20} autoComplete="name" />
       </label>
       <label className="block">
-        <span className="text-sm font-semibold">학번</span>
+        <span className="block text-sm font-semibold">학번</span>
         <input
           className="input mt-1"
           value={studentId}
@@ -65,7 +65,7 @@ export function OnboardingForm() {
         />
       </label>
       <label className="block">
-        <span className="text-sm font-semibold">학과</span>
+        <span className="block text-sm font-semibold">학과</span>
         <input
           className="input mt-1"
           value={department}

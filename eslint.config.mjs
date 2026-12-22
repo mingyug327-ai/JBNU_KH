@@ -12,6 +12,8 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // 로컬 자동 시험 스크립트(Node에서 바로 실행)
+    "e2e/**",
   ]),
 ]);
 
