@@ -67,6 +67,13 @@ export async function DELETE(req: Request, ctx: Ctx) {
     const snap = await ref.get();
     if (!snap.exists) throw new HttpError(404, "글을 찾을 수 없어요.");
     await db.recursiveDelete(ref);
+    if (col === "events") {
+      // 행사를 지우면 신청 명단도 함께 지운다.
+      const regs = await db.collection("registrations").where("eventId", "==", id).get();
+      const w = db.bulkWriter();
+      regs.docs.forEach((d) => w.delete(d.ref));
+      await w.close();
+    }
     await writeAudit(caller, `${col}.delete`, `${col}/${id}`, snap.data() ?? {});
     return Response.json({ ok: true });
   } catch (e) {

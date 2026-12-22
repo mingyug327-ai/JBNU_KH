@@ -145,6 +145,32 @@ export function validate(col: ContentCollection, b: Record<string, unknown>): Re
         visible: b.visible !== false,
       };
     }
+    case "events": {
+      const kind = b.kind === "academic" ? "academic" : "event";
+      const startDate = date(b.startDate, "시작일", true);
+      const endDate = date(b.endDate, "종료일", false) || startDate;
+      if (endDate < startDate) throw new HttpError(400, "종료일이 시작일보다 빨라요.");
+      const regEnabled = kind === "event" && b.regEnabled === true;
+      const regDeadline = regEnabled ? date(b.regDeadline, "신청 마감일", false) : "";
+      const questions = Array.isArray(b.questions)
+        ? b.questions.map((q) => (typeof q === "string" ? q.trim().slice(0, 100) : "")).filter(Boolean)
+        : [];
+      if (questions.length > 5) throw new HttpError(400, "질문은 5개까지 넣을 수 있어요.");
+      return {
+        kind,
+        title: str(b.title, "제목", { max: 80 }),
+        description: str(b.description, "내용", { max: 5000, required: false }),
+        startDate,
+        endDate,
+        time: str(b.time, "시간", { max: 40, required: false }),
+        place: str(b.place, "장소", { max: 100, required: false }),
+        image: files(b.image ? [b.image] : [], 1)[0] ?? null,
+        regEnabled,
+        capacity: regEnabled ? int(b.capacity ?? 0, "정원", 0, 10000) : 0,
+        regDeadline,
+        questions: regEnabled ? questions : [],
+      };
+    }
     case "ledger": {
       const type = b.type === "income" ? "income" : b.type === "expense" ? "expense" : null;
       if (!type) throw new HttpError(400, "수입/지출을 골라 주세요.");
