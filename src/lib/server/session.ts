@@ -25,7 +25,8 @@ export async function getCaller(req: Request): Promise<Caller> {
   let decoded;
   try {
     decoded = await adminAuth().verifyIdToken(token);
-  } catch {
+  } catch (e) {
+    console.warn("verifyIdToken failed", (e as { code?: string }).code ?? e);
     throw new HttpError(401, "로그인이 만료됐어요. 다시 로그인해 주세요.");
   }
   const snap = await adminDb().collection("users").doc(decoded.uid).get();

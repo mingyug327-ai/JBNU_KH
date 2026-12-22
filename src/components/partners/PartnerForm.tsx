@@ -63,11 +63,11 @@ export function PartnerForm({ initial, defaultKind = "partner" }: { initial?: Pa
         ))}
       </fieldset>
       <label className="block">
-        <span className="text-sm font-semibold">{isPartner ? "업체 이름" : "제목"}</span>
+        <span className="block text-sm font-semibold">{isPartner ? "업체 이름" : "제목"}</span>
         <input className="input mt-1" value={name} onChange={(e) => setName(e.target.value)} required maxLength={80} />
       </label>
       <label className="block">
-        <span className="text-sm font-semibold">분류</span>
+        <span className="block text-sm font-semibold">분류</span>
         <input
           className="input mt-1"
           value={category}
@@ -77,7 +77,7 @@ export function PartnerForm({ initial, defaultKind = "partner" }: { initial?: Pa
         />
       </label>
       <label className="block">
-        <span className="text-sm font-semibold">{isPartner ? "혜택" : "내용"}</span>
+        <span className="block text-sm font-semibold">{isPartner ? "혜택" : "내용"}</span>
         <textarea
           className="input mt-1 min-h-40"
           value={content}
@@ -90,21 +90,21 @@ export function PartnerForm({ initial, defaultKind = "partner" }: { initial?: Pa
       <FileUpload collection="partners" value={image} onChange={setImage} max={1} accept="image/*" label={isPartner ? "대표 사진" : "홍보 이미지"} />
       {isPartner && (
         <label className="block">
-          <span className="text-sm font-semibold">위치</span>
+          <span className="block text-sm font-semibold">위치</span>
           <input className="input mt-1" value={location} onChange={(e) => setLocation(e.target.value)} maxLength={200} placeholder="예: 전북대 구정문 앞 ○○빌딩 1층" />
         </label>
       )}
       <label className="block">
-        <span className="text-sm font-semibold">링크</span>
+        <span className="block text-sm font-semibold">링크</span>
         <input className="input mt-1" value={link} onChange={(e) => setLink(e.target.value)} maxLength={500} placeholder={isPartner ? "지도·인스타 주소" : "지원·안내 페이지 주소"} />
       </label>
       <div className="grid grid-cols-2 gap-3">
         <label className="block">
-          <span className="text-sm font-semibold">게시 시작일</span>
+          <span className="block text-sm font-semibold">게시 시작일</span>
           <input type="date" className="input mt-1" value={startDate} onChange={(e) => setStartDate(e.target.value)} />
         </label>
         <label className="block">
-          <span className="text-sm font-semibold">게시 종료일</span>
+          <span className="block text-sm font-semibold">게시 종료일</span>
           <input type="date" className="input mt-1" value={endDate} onChange={(e) => setEndDate(e.target.value)} />
         </label>
         <p className="col-span-2 -mt-1 text-xs text-neutral-500">비워 두면 바로 게시하고 계속 보여요. 종료일이 지나면 자동으로 숨겨져요.</p>

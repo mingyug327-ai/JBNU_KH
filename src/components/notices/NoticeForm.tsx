@@ -49,11 +49,11 @@ export function NoticeForm({ initial }: { initial?: Notice }) {
   return (
     <form onSubmit={submit} className="max-w-2xl space-y-5">
       <label className="block">
-        <span className="text-sm font-semibold">제목</span>
+        <span className="block text-sm font-semibold">제목</span>
         <input className="input mt-1" value={title} onChange={(e) => setTitle(e.target.value)} required maxLength={100} />
       </label>
       <label className="block">
-        <span className="text-sm font-semibold">본문</span>
+        <span className="block text-sm font-semibold">본문</span>
         <textarea className="input mt-1 min-h-64" value={body} onChange={(e) => setBody(e.target.value)} required maxLength={20000} />
         <span className="text-xs text-neutral-500">줄바꿈은 그대로 보이고, 주소(https://…)는 자동으로 링크가 돼요.</span>
       </label>

@@ -6,6 +6,10 @@ import { getFirestore } from "firebase-admin/firestore";
 
 function adminApp(): App {
   if (getApps().length) return getApp();
+  // 로컬 시험(Firebase 에뮬레이터)에서는 서비스 계정 없이 프로젝트 ID만으로 연결한다.
+  if (process.env.FIRESTORE_EMULATOR_HOST) {
+    return initializeApp({ projectId: process.env.NEXT_PUBLIC_FIREBASE_PROJECT_ID ?? "demo-jbnu" });
+  }
   // 서비스 계정 JSON 파일 내용을 통째로 FIREBASE_SERVICE_ACCOUNT 에 넣어도 되고,
   // client_email·private_key 를 따로 넣어도 된다.
   let json: { project_id?: string; client_email?: string; private_key?: string } = {};

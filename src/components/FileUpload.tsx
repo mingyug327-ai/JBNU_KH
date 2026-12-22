@@ -68,7 +68,7 @@ export function FileUpload({
 
   return (
     <div>
-      <span className="text-sm font-semibold">{label}</span>
+      <span className="block text-sm font-semibold">{label}</span>
       {value.length > 0 && (
         <ul className="mt-2 space-y-1">
           {value.map((f, i) => (

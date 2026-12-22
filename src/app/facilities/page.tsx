@@ -222,11 +222,11 @@ function Booking({
               {dateLabel(date)} {hhmm(start)}~{hhmm(selEnd)} ({(selEnd - start) / 60}시간)
             </p>
             <label className="block">
-              <span className="text-sm font-semibold">사용 목적</span>
+              <span className="block text-sm font-semibold">사용 목적</span>
               <input className="input mt-1" value={purpose} onChange={(e) => setPurpose(e.target.value)} required maxLength={100} placeholder="예: 조별과제 회의" />
             </label>
             <label className="block">
-              <span className="text-sm font-semibold">인원</span>
+              <span className="block text-sm font-semibold">인원</span>
               <input className="input mt-1 w-28" type="number" min={1} max={300} value={headcount} onChange={(e) => setHeadcount(e.target.value)} required />
             </label>
             <div className="flex gap-2">

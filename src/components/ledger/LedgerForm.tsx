@@ -76,11 +76,11 @@ export function LedgerForm({ initial }: { initial?: LedgerEntry }) {
       </fieldset>
       <div className="grid grid-cols-2 gap-3">
         <label className="block">
-          <span className="text-sm font-semibold">날짜</span>
+          <span className="block text-sm font-semibold">날짜</span>
           <input type="date" className="input mt-1" value={date} onChange={(e) => setDate(e.target.value)} required />
         </label>
         <label className="block">
-          <span className="text-sm font-semibold">학기</span>
+          <span className="block text-sm font-semibold">학기</span>
           <select className="input mt-1" value={semester} onChange={(e) => setSemester(e.target.value)}>
             {semesterOptions(semesterOf(date)).map((s) => (
               <option key={s} value={s}>
@@ -91,7 +91,7 @@ export function LedgerForm({ initial }: { initial?: LedgerEntry }) {
         </label>
       </div>
       <label className="block">
-        <span className="text-sm font-semibold">항목</span>
+        <span className="block text-sm font-semibold">항목</span>
         <input className="input mt-1" value={category} onChange={(e) => setCategory(e.target.value)} required maxLength={30} list="ledger-cats" />
         <datalist id="ledger-cats">
           {LEDGER_CATEGORIES[type].map((c) => (
@@ -100,7 +100,7 @@ export function LedgerForm({ initial }: { initial?: LedgerEntry }) {
         </datalist>
       </label>
       <label className="block">
-        <span className="text-sm font-semibold">내용</span>
+        <span className="block text-sm font-semibold">내용</span>
         <input
           className="input mt-1"
           value={description}
@@ -111,14 +111,14 @@ export function LedgerForm({ initial }: { initial?: LedgerEntry }) {
         />
       </label>
       <label className="block">
-        <span className="text-sm font-semibold">금액 (원)</span>
+        <span className="block text-sm font-semibold">금액 (원)</span>
         <input className="input mt-1" value={amount} onChange={(e) => setAmount(e.target.value)} required inputMode="numeric" placeholder="0" />
         {amountNum > 0 && <span className="text-xs text-neutral-500">{won(amountNum)}</span>}
       </label>
       <FileUpload collection="ledger" value={receipts} onChange={setReceipts} accept="image/*,application/pdf" label="영수증 (사진·PDF)" />
       {initial && (
         <label className="block">
-          <span className="text-sm font-semibold">수정 사유</span>
+          <span className="block text-sm font-semibold">수정 사유</span>
           <input
             className="input mt-1"
             value={reason}

@@ -70,7 +70,7 @@ export function MembersPanel() {
     <div className="space-y-4">
       {!isAdmin && (
         <label className="block max-w-xs">
-          <span className="text-sm font-semibold">당번 이름</span>
+          <span className="block text-sm font-semibold">당번 이름</span>
           <input className="input mt-1" value={dutyName} onChange={(e) => setDutyName(e.target.value)} placeholder="처리 기록에 남아요" />
         </label>
       )}
