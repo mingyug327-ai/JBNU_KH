@@ -28,6 +28,14 @@ export async function POST(req: Request) {
     const db = adminDb();
     const dup = await db.collection("users").where("studentId", "==", studentId).limit(1).get();
     if (!dup.empty) {
+      const other = dup.docs[0].get("provider");
+      if (other && other !== caller.provider) {
+        const how = other === "kakao" ? "카카오" : "구글";
+        throw new HttpError(
+          409,
+          `이 학번은 ${how}로 가입돼 있어요. 아래 '다른 방법으로 로그인'을 눌러 ${how}로 로그인해 주세요.`,
+        );
+      }
       throw new HttpError(409, "이미 가입된 학번이에요. 본인 학번이 맞다면 학생회실에 문의해 주세요.");
     }
 

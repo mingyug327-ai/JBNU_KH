@@ -7,7 +7,7 @@ import { safeNext } from "@/lib/safeNext";
 import { DEPARTMENT_SUGGESTIONS, PHONE_PATTERN, STUDENT_ID_PATTERN, normalizePhone, normalizeStudentId } from "@/lib/types";
 
 export function OnboardingForm() {
-  const { loading, user, profile } = useAuth();
+  const { loading, user, profile, logout } = useAuth();
   const router = useRouter();
   const next = safeNext(useSearchParams().get("next"));
   const [nameInput, setName] = useState<string | null>(null);
@@ -109,6 +109,16 @@ export function OnboardingForm() {
       {error && <p className="text-sm text-red-600">{error}</p>}
       <button type="submit" disabled={busy || !agree} className="btn-primary w-full py-3">
         {busy ? "저장 중…" : "시작하기"}
+      </button>
+      <button
+        type="button"
+        onClick={async () => {
+          await logout();
+          router.replace("/login");
+        }}
+        className="w-full text-center text-sm text-neutral-600 underline underline-offset-2"
+      >
+        이미 가입했나요? 다른 방법으로 로그인
       </button>
       <p className="text-xs text-neutral-500">학번은 저장한 뒤 직접 바꿀 수 없어요. 잘못 넣었으면 학생회실에 말해 주세요.</p>
     </form>
