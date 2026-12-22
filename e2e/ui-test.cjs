@@ -119,7 +119,7 @@ async function login(page, email) {
   console.log("마이페이지");
   await p.goto(BASE + "/mypage");
   await p.getByText("경상대학 송년 행사").waitFor({ timeout: 15000 });
-  ok(await p.getByText("세미나실").isVisible(), "마이페이지에 예약 내역");
+  ok(await p.getByText(/10:00~11:00/).first().isVisible(), "마이페이지에 예약 내역");
   ok(await p.getByText("확인됨").isVisible(), "현장 확인 후 '재학 확인됨'");
   await p.screenshot({ path: `${SHOT}/08-mypage.png`, fullPage: true });
 

@@ -8,7 +8,7 @@ import { RequireLogin } from "@/components/RequireLogin";
 export function NewPartnerForm() {
   const kind = useSearchParams().get("kind") === "promo" ? "promo" : "partner";
   return (
-    <RequireLogin perm="external">
+    <RequireLogin perm="promo">
       <PageHeader title="제휴·홍보 등록" />
       <PartnerForm defaultKind={kind} />
     </RequireLogin>

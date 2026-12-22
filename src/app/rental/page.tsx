@@ -51,7 +51,7 @@ export default function RentalPage() {
 
       <div className="mb-6 flex flex-wrap gap-2">
         {can("welfare") && <Link href="/rental/manage" className="btn-primary">대여 처리</Link>}
-        {profile?.role === "admin" && <Link href="/rental/items" className="btn-outline">물품 관리</Link>}
+        {can("welfare") && <Link href="/rental/items" className="btn-outline">물품 관리</Link>}
       </div>
 
       <div className="mb-6 rounded-lg border border-neutral-300 p-4 text-sm">

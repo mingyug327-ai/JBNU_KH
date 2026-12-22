@@ -38,7 +38,7 @@ export default function FacilitiesPage() {
       <PageHeader title="시설예약" desc="빈 시간을 골라 바로 예약해요. 승인 없이 확정돼요." />
       <div className="mb-6 flex flex-wrap gap-2">
         {can("welfare") && <Link href="/facilities/manage" className="btn-primary">예약 현황</Link>}
-        {profile?.role === "admin" && <Link href="/facilities/admin" className="btn-outline">시설 관리</Link>}
+        {can("welfare") && <Link href="/facilities/admin" className="btn-outline">시설 관리</Link>}
       </div>
 
       {user && profile && <MyReservations uid={user.uid} now={now} />}
