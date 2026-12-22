@@ -172,5 +172,16 @@ const cs2 = clientFor("c2"); await signInWithEmailAndPassword(cs2.auth, "s2@test
 const left2 = await getDocs(query(collection(cs2.db, "registrations"), where("uid", "==", s2.uid)));
 ok(left2.size === 0, "명단도 함께 지워짐");
 
+console.log("공개 통계");
+{
+  const r = await fetch(BASE + "/api/stats");
+  const j = await r.json();
+  const v = Object.fromEntries(j.stats.map((x) => [x.key, x.value]));
+  ok(r.headers.get("access-control-allow-origin") === "*", "다른 사이트에서 읽기 허용(CORS)");
+  ok(v.members === 4 && v.rentals === 1 && v.reservations === 1 && v.registrations === 0, `합계 맞음 ${JSON.stringify(v)}`);
+  ok(j.daily.length === 14 && j.daily[13].date === D(0) && j.daily[13].count === 2, "최근 14일 일별 건수(오늘 2건)");
+  ok(!JSON.stringify(j).match(/2026000|학생일|@test/), "이름·학번·메일 없음");
+}
+
 console.log(`\n결과: ${pass} 통과, ${fail} 실패`);
 process.exit(fail ? 1 : 0);
